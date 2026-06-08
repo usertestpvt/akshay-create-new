@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AKSHAY CREATE - Premium Uniforms, ID Cards & Forms Builder</title>
+  <meta name="description" content="Akshay Create provides professional school uniforms, custom student ID card registration tools, and a dynamic online form builder with administrative exports.">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Icons (FontAwesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- SheetJS (for Excel exports: xlsx, xls, csv) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- jsPDF & AutoTable (for PDF exports) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo-block" onclick="showSection('home-section'); return false;">
+        <img src="AKSHAY CREATE.png" alt="Akshay Create Logo" class="logo-img">
+        <span class="logo-text">AKSHAY CREATE</span>
+      </a>
+      <button class="nav-mobile-btn" onclick="toggleMobileMenu()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#" class="nav-link active" onclick="showSection('home-section'); return false;">Home</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('uniforms-section'); return false;">Akshay Uniforms</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('id-cards-section'); return false;">Akshay ID Cards</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('builder-section'); return false;">Akshay Builder</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main>
+
+    <!-- SECTION 1: HOME (HERO) -->
+    <section id="home-section" class="section active-section">
+      <div class="hero-wrapper">
+        <div class="hero-content">
+          <div class="hero-tag">Unified Services Portal</div>
+          <h1 class="hero-title">
+            AKSHAY
+            <span>CREATE</span>
+          </h1>
+          <p class="hero-desc">
+            A premium business portal combining **Akshay Uniforms**, **Akshay ID Cards** management, and **Akshay Builder** custom form creation in a unified, professional environment.
+          </p>
+          <div class="hero-ctas">
+            <a href="#" class="btn btn-gold" onclick="scrollToServices()">Explore Services</a>
+            <a href="#" class="btn btn-outline" onclick="toggleAIChat()">Ask AI Assistant</a>
+          </div>
+        </div>
+        <div class="hero-logo-box">
+          <div class="hero-logo-card">
+            <img src="AKSHAY CREATE.png" alt="Akshay Create Logo" class="hero-logo-img">
+            <h2 class="hero-logo-title">AKSHAY UNIFORM'S</h2>
+            <p class="hero-logo-subtitle">MAKING CONFIDENCE. STITCHING DISCIPLINE.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Shortcuts Panel -->
+      <div class="services-shortcut-panel" id="services-panel">
+        <h3 class="services-shortcut-title">Our Dedicated Solutions</h3>
+        <div class="services-shortcut-grid">
+          
+          <!-- Card 1: Akshay Uniforms -->
+          <div class="service-card" onclick="showSection('uniforms-section')">
+            <div class="service-icon"><i class="fa-solid fa-shirt"></i></div>
+            <h4 class="service-name">AKSHAY UNIFORMS</h4>
+            <p class="service-desc">School uniform manufacturing company committed to premium quality fabrics, comfort, and custom tailoring configurations.</p>
+            <div class="btn btn-outline btn-sm">View Catalog</div>
+          </div>
+
+          <!-- Card 2: Akshay ID Cards -->
+          <div class="service-card" onclick="showSection('id-cards-section')">
+            <div class="service-icon"><i class="fa-solid fa-id-card"></i></div>
+            <h4 class="service-name">AKSHAY ID CARDS</h4>
+            <p class="service-desc">Digital registration node for school and company ID card data entry. Supports photo attachments and batch records.</p>
+            <div class="btn btn-outline btn-sm">Enter Portal</div>
+          </div>
+
+          <!-- Card 3: Akshay Builder -->
+          <div class="service-card" onclick="showSection('builder-section')">
+            <div class="service-icon"><i class="fa-solid fa-cubes"></i></div>
+            <h4 class="service-name">AKSHAY BUILDER</h4>
+            <p class="service-desc">Flexible custom Form Builder for users to create surveys and registration templates, paired with administrative bulk data exports.</p>
+            <div class="btn btn-outline btn-sm">Build Forms</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: AKSHAY UNIFORMS -->
+    <section id="uniforms-section" class="section">
+      <div class="sub-header">
+        <div>
+          <h2 class="sub-title">Akshay <span>Uniforms</span></h2>
+          <p class="sub-desc">Premium quality school uniform tailoring and manufacturing.</p>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="showSection('home-section')">Back to Home</button>
+      </div>
+
+      <div class="uniforms-showcase-header">
+        <h2>Making Confidence. Stitching Discipline.</h2>
+        <p>
+          Akshay Uniform's is a trusted school uniform manufacturing company committed to quality, comfort, and style. We create durable, neat, and elegant school uniforms that reflect discipline and unity while ensuring all-day comfort for students.
+        </p>
+      </div>
+
+      <!-- Uniform Badges Grid -->
+      <div class="badge-grid">
+        <div class="badge-card">
+          <i class="fa-solid fa-shield-halved"></i>
+          <h4>Premium Quality Fabrics</h4>
+          <p>Carefully selected blend of breathable, non-fading fabrics optimized for year-round comfort.</p>
+        </div>
+        <div class="badge-card">
+          <i class="fa-solid fa-scissors"></i>
+          <h4>Expert Craftsmanship</h4>
+          <p>Reinforced double-stitched seams and precise cuts ensuring durability and a professional look.</p>
+        </div>
+        <div class="badge-card">
+          <i class="fa-solid fa-wind"></i>
+          <h4>Comfort & Durability</h4>
+          <p>Tough enough for the playground, soft enough for classroom focus all day long.</p>
+        </div>
+        <div class="badge-card">
+          <i class="fa-solid fa-people-group"></i>
+          <h4>Build Identity</h4>
+          <p>Beautiful matching designs that foster community, equality, and pride among students.</p>
+        </div>
+        <div class="badge-card">
+          <i class="fa-solid fa-ruler-combined"></i>
+          <h4>Wide Range of Styles</h4>
+          <p>Comprehensive sizing fits all body types, with custom-fitted uniform orders available.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: AKSHAY ID CARDS -->
+    <section id="id-cards-section" class="section">
+      <div class="sub-header">
+        <div>
+          <h2 class="sub-title">Akshay <span>ID Cards</span></h2>
+          <p class="sub-desc">Register student details for smart identification production.</p>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="showSection('home-section')">Back to Home</button>
+      </div>
+
+      <!-- Path Choices -->
+      <div id="id-cards-choices" class="choices-container">
+        <div class="choice-box" onclick="selectIDCardPath('login')">
+          <div class="choice-icon"><i class="fa-solid fa-right-to-bracket"></i></div>
+          <h3 class="choice-name">LOGIN ID CARD</h3>
+          <p class="choice-desc">Access form registry to input student information and photographs for print production.</p>
+          <span class="btn btn-gold btn-sm">Access Form</span>
+        </div>
+        <div class="choice-box" onclick="selectIDCardPath('buy')">
+          <div class="choice-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+          <h3 class="choice-name">BUY NEW ID CARD</h3>
+          <p class="choice-desc">Browse various card materials, custom lanyards, pricing schemes, and make new bulk orders.</p>
+          <span class="btn btn-outline btn-sm">Order Cards</span>
+        </div>
+      </div>
+
+      <!-- PATH A: Login / ID Card Registration Form -->
+      <div id="id-card-login-view" style="display: none;">
+        <!-- Username Login Panel -->
+        <div id="id-card-auth" class="form-panel" style="max-width: 450px;">
+          <h3 style="margin-bottom: 1rem; text-align: center; color: var(--accent-gold); font-family: 'Playfair Display', serif; font-size: 1.5rem;">Institution Access</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); text-align: center; margin-bottom: 1.5rem;">Enter your name or school/institution name to begin data registration.</p>
+          <div class="form-group">
+            <label for="id-login-username">Institution / Registrar Name</label>
+            <input type="text" id="id-login-username" class="input-control">
+          </div>
+          <div class="form-group">
+            <label for="id-login-password">Institution Password</label>
+            <input type="password" id="id-login-password" class="input-control">
+          </div>
+          <div class="form-group">
+            <label for="id-login-class">Class / Grade</label>
+            <input type="text" id="id-login-class" class="input-control" placeholder="e.g., Grade 10">
+          </div>
+          <button class="btn btn-gold" style="width: 100%; margin-top: 1rem;" onclick="loginIDCardPortal()">Authenticate</button>
+          <button class="btn btn-outline" style="width: 100%; margin-top: 0.5rem;" onclick="resetIDCardSection()">Cancel</button>
+        </div>
+
+        <!-- Student ID Form Panel (Visible after Auth) -->
+        <div id="id-card-form" class="form-panel" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-light); padding-bottom: 0.75rem;">
+            <div>
+              <h4 id="registrar-label" style="font-size: 1.1rem; color: var(--accent-gold);">Registrar: Default</h4>
+              <p style="font-size: 0.75rem; color: var(--text-muted);">Bulk Data Input Mode</p>
+            </div>
+            <button class="btn btn-outline btn-sm" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" onclick="logoutIDCardPortal()">Exit Form</button>
+          </div>
+
+          <!-- Photo Upload Section -->
+          <div class="form-group">
+            <label>Student Photograph</label>
+            <div class="photo-uploader" onclick="triggerPhotoUpload()">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span id="upload-status-text" style="font-size: 0.85rem; color: var(--text-secondary);">Click to upload student photo</span>
+              <input type="file" id="id-photo-input" accept="image/*" style="display: none;" onchange="handlePhotoUpload(event)">
+              <img id="id-photo-preview" src="#" alt="Preview" class="photo-preview">
+            </div>
+          </div>
+
+          <!-- Form Fields -->
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="student-name">Student Name *</label>
+              <input type="text" id="student-name" class="input-control" required>
+            </div>
+            <div class="form-group">
+              <label for="student-class">Class *</label>
+              <input type="text" id="student-class" class="input-control" placeholder="e.g., Grade 10" required>
+            </div>
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="student-division">Division *</label>
+              <input type="text" id="student-division" class="input-control" placeholder="e.g., Sec A" required>
+            </div>
+            <div class="form-group">
+              <label for="student-dob">Date of Birth *</label>
+              <input type="date" id="student-dob" class="input-control" required>
+            </div>
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="student-admission">Admission No *</label>
+              <input type="text" id="student-admission" class="input-control" required>
+            </div>
+            <div class="form-group">
+              <label for="student-contact">Contact No *</label>
+              <input type="tel" id="student-contact" class="input-control" placeholder="10-digit mobile" required>
+            </div>
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="student-buspoint">Bus Point / Route</label>
+              <input type="text" id="student-buspoint" class="input-control" placeholder="e.g., Stop #4 Central St">
+            </div>
+            <div class="form-group">
+              <label for="student-guardian">Guardian Name *</label>
+              <input type="text" id="student-guardian" class="input-control" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="student-address">Residential Address *</label>
+            <textarea id="student-address" class="input-control" rows="3" placeholder="Full postal address" required></textarea>
+          </div>
+
+          <button class="btn btn-gold" style="width: 100%; margin-top: 1.5rem;" onclick="submitIDCardData()">Save Student Profile</button>
+        </div>
+      </div>
+
+      <!-- PATH B: Buy New ID Card shop list -->
+      <div id="id-card-buy-view" class="form-panel" style="max-width: 800px; display: none;">
+        <h3 style="text-align: center; color: var(--accent-gold); font-family: 'Playfair Display', serif; margin-bottom: 2rem;">Premium Identification Catalog</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+          <div style="border: 1px solid var(--border-light); border-radius: var(--border-radius-sm); padding: 1.5rem; background: rgba(255, 255, 255, 0.01); text-align: center;">
+            <i class="fa-solid fa-rectangle-ad" style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
+            <h4 style="margin-bottom: 0.5rem;">Standard PVC Card</h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">High quality gloss finish plastic card. Tear and scratch resistant.</p>
+            <span style="font-size: 1rem; color: var(--accent-gold); font-weight: bold; display: block; margin-bottom: 1rem;">$1.50 / card</span>
+            <button class="btn btn-gold btn-sm" style="width: 100%;" onclick="openBuyInquiry('Standard PVC Card')">Inquire Order</button>
+          </div>
+          <div style="border: 1px solid var(--border-light); border-radius: var(--border-radius-sm); padding: 1.5rem; background: rgba(255, 255, 255, 0.01); text-align: center;">
+            <i class="fa-solid fa-nfc-directional" style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
+            <h4 style="margin-bottom: 0.5rem;">Smart RFID Card</h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">Embedded 13.56MHz chip for access control systems and automated attendance.</p>
+            <span style="font-size: 1rem; color: var(--accent-gold); font-weight: bold; display: block; margin-bottom: 1rem;">$3.20 / card</span>
+            <button class="btn btn-gold btn-sm" style="width: 100%;" onclick="openBuyInquiry('Smart RFID Card')">Inquire Order</button>
+          </div>
+          <div style="border: 1px solid var(--border-light); border-radius: var(--border-radius-sm); padding: 1.5rem; background: rgba(255, 255, 255, 0.01); text-align: center;">
+            <i class="fa-solid fa-ribbon" style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
+            <h4 style="margin-bottom: 0.5rem;">Custom Lanyards</h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">Polyester or satin material printed with your school/institution logo & text.</p>
+            <span style="font-size: 1rem; color: var(--accent-gold); font-weight: bold; display: block; margin-bottom: 1rem;">$0.80 / piece</span>
+            <button class="btn btn-gold btn-sm" style="width: 100%;" onclick="openBuyInquiry('Custom Lanyards')">Inquire Order</button>
+          </div>
+        </div>
+        <div style="text-align: center;">
+          <button class="btn btn-outline" onclick="resetIDCardSection()">Back to Choices</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: AKSHAY BUILDER (FORM BUILDER & ADMIN) -->
+    <section id="builder-section" class="section">
+      <div class="sub-header">
+        <div>
+          <h2 class="sub-title">Akshay <span>Builder</span></h2>
+          <p class="sub-desc">Design customized web forms or download submitted ID databases.</p>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="showSection('home-section')">Back to Home</button>
+      </div>
+
+      <!-- Path Choices -->
+      <div id="builder-choices" class="choices-container">
+        <div class="choice-box" onclick="selectBuilderPath('user')">
+          <div class="choice-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <h3 class="choice-name">USER PORTAL</h3>
+          <p class="choice-desc">Build your custom forms dynamically. Add elements, define fields, and download the configuration.</p>
+          <span class="btn btn-gold btn-sm">Build Form</span>
+        </div>
+        <div class="choice-box" onclick="selectBuilderPath('admin')">
+          <div class="choice-icon"><i class="fa-solid fa-user-lock"></i></div>
+          <h3 class="choice-name">ADMIN PORTAL</h3>
+          <p class="choice-desc">Log in with credential authority to review all submitted student details, filter listings, and export files.</p>
+          <span class="btn btn-outline btn-sm">Login Admin</span>
+        </div>
+      </div>
+
+      <!-- PATH A: Form Builder Workspace (User) -->
+      <div id="builder-workspace-view" style="display: none;">
+        
+        <!-- User Email Authentication Screen -->
+        <div id="builder-email-screen" class="form-panel" style="max-width: 450px;">
+          <h3 style="margin-bottom: 1rem; text-align: center; color: var(--accent-gold); font-family: 'Playfair Display', serif; font-size: 1.5rem;">Form Builder Entry</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); text-align: center; margin-bottom: 1.5rem;">Provide your Email ID to initiate the form building interface.</p>
+          <div class="form-group">
+            <label for="builder-user-email">Email Address</label>
+            <input type="email" id="builder-user-email" class="input-control" placeholder="e.g., student@example.com">
+          </div>
+          <button class="btn btn-gold" style="width: 100%; margin-top: 1rem;" onclick="loginBuilderPortal()">Access Creator</button>
+          <button class="btn btn-outline" style="width: 100%; margin-top: 0.5rem;" onclick="resetBuilderSection()">Cancel</button>
+        </div>
+
+        <!-- The Canvas Workspace (After email) -->
+        <div id="builder-creator" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; background: var(--card-bg); padding: 1rem; border-radius: var(--border-radius-sm); border: 1px solid var(--border-light);">
+            <div>
+              <span id="builder-email-label" style="font-weight: 500; color: var(--accent-gold);">Creator: email@domain.com</span>
+            </div>
+            <div>
+              <button class="btn btn-outline btn-sm" style="padding: 0.4rem 0.8rem;" onclick="logoutBuilderPortal()">Close Builder</button>
+            </div>
+          </div>
+
+          <div class="builder-layout">
+            
+            <!-- Sidebar: Add Form Elements -->
+            <div class="builder-sidebar">
+              <h4 class="sidebar-title">Form Controls</h4>
+              <div class="builder-controls">
+                <button class="control-btn" onclick="addFormField('text')">
+                  <i class="fa-solid fa-font"></i> Text Input
+                </button>
+                <button class="control-btn" onclick="addFormField('number')">
+                  <i class="fa-solid fa-arrow-1-9"></i> Number Input
+                </button>
+                <button class="control-btn" onclick="addFormField('email')">
+                  <i class="fa-solid fa-envelope"></i> Email Input
+                </button>
+                <button class="control-btn" onclick="addFormField('textarea')">
+                  <i class="fa-solid fa-align-left"></i> Long Text (Textarea)
+                </button>
+                <button class="control-btn" onclick="addFormField('select')">
+                  <i class="fa-solid fa-caret-down"></i> Dropdown Select
+                </button>
+                <button class="control-btn" onclick="addFormField('checkbox')">
+                  <i class="fa-solid fa-square-check"></i> Checkbox
+                </button>
+              </div>
+            </div>
+
+            <!-- Main Canvas Panel -->
+            <div>
+              <div class="builder-canvas" id="canvas-area">
+                <div class="canvas-placeholder" id="canvas-placeholder">
+                  <i class="fa-solid fa-drafting-compass"></i>
+                  <p>Your Form Canvas is Empty</p>
+                  <span style="font-size: 0.8rem; color: var(--text-muted);">Click buttons on the sidebar to add custom input fields.</span>
+                </div>
+              </div>
+
+              <!-- Canvas Actions -->
+              <div class="builder-toolbar">
+                <button class="btn btn-outline" onclick="clearCanvas()"><i class="fa-solid fa-rotate-left"></i> Clear Canvas</button>
+                <button class="btn btn-gold" onclick="previewCustomForm()"><i class="fa-solid fa-eye"></i> Preview & Test Form</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PATH B: Admin Panel Dashboard -->
+      <div id="admin-panel-view" style="display: none;">
+        
+        <!-- Admin Credentials Login screen -->
+        <div id="admin-login-auth" class="form-panel" style="max-width: 450px;">
+          <h3 style="margin-bottom: 1rem; text-align: center; color: var(--accent-gold); font-family: 'Playfair Display', serif; font-size: 1.5rem;">Administrator Terminal</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); text-align: center; margin-bottom: 1.5rem;">Enter secure credentials to access the student database.</p>
+          <div class="form-group">
+            <label for="admin-username">Admin Username</label>
+            <input type="email" id="admin-username" class="input-control" placeholder="Enter Administrator Email">
+          </div>
+          <div class="form-group">
+            <label for="admin-password">Admin Password</label>
+            <input type="password" id="admin-password" class="input-control" placeholder="Enter Password">
+          </div>
+          <button class="btn btn-gold" style="width: 100%; margin-top: 1rem;" onclick="loginAdminDashboard()">Authenticate</button>
+          <button class="btn btn-outline" style="width: 100%; margin-top: 0.5rem;" onclick="resetBuilderSection()">Cancel</button>
+        </div>
+
+        <!-- Dashboard Workspace (Visible after Auth) -->
+        <div id="admin-dashboard-container" style="display: none;">
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-card); padding: 1.25rem 2rem; border-radius: var(--border-radius-md); border: 1px solid var(--border-color); margin-bottom: 2rem;">
+            <div>
+              <h3 style="font-family: 'Playfair Display', serif; color: var(--accent-gold); font-size: 1.4rem;">Admin Console</h3>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);" id="admin-access-label">Logged in as: Secure Administrator</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="logoutAdminDashboard()">Log Out</button>
+          </div>
+
+          <!-- Total Metrics Widget -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+            <div style="background: var(--card-bg); border: 1px solid var(--border-light); border-radius: var(--border-radius-sm); padding: 1.5rem; display: flex; align-items: center; gap: 1.5rem;">
+              <i class="fa-solid fa-users" style="font-size: 2.2rem; color: var(--accent-gold);"></i>
+              <div>
+                <span style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">ID Registrations</span>
+                <h3 style="font-size: 2rem; font-weight: 700;" id="total-registrations-badge">0</h3>
+              </div>
+            </div>
+            <div style="background: var(--card-bg); border: 1px solid var(--border-light); border-radius: var(--border-radius-sm); padding: 1.5rem; display: flex; align-items: center; gap: 1.5rem;">
+              <i class="fa-solid fa-table-list" style="font-size: 2.2rem; color: var(--accent-gold);"></i>
+              <div>
+                <span style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">Export Formats</span>
+                <h3 style="font-size: 2rem; font-weight: 700;">5 Models</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Table Grid -->
+          <div class="dashboard-wrapper">
+            <div class="dashboard-toolbar">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="table-search" class="input-control search-input" placeholder="Search by name, class, division..." oninput="filterDashboardTable()">
+              </div>
+              <div class="export-group">
+                <button class="btn btn-outline btn-sm" onclick="exportData('csv')"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+                <button class="btn btn-outline btn-sm" onclick="exportData('pdf')"><i class="fa-solid fa-file-pdf"></i> Export PDF</button>
+                
+                <!-- Custom Export Dropdown for Excel -->
+                <div style="position: relative; display: inline-block;">
+                  <button class="btn btn-gold btn-sm" onclick="toggleExcelDropdown()"><i class="fa-solid fa-file-excel"></i> Export Excel <i class="fa-solid fa-caret-down"></i></button>
+                  <div id="excel-dropdown-menu" style="display: none; position: absolute; right: 0; top: 45px; background: var(--secondary); border: 1px solid var(--accent-gold); border-radius: var(--border-radius-sm); box-shadow: var(--shadow-lg); z-index: 100; min-width: 220px; overflow: hidden;">
+                    <a href="#" style="display: block; padding: 0.75rem 1rem; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; border-bottom: 1px solid var(--border-light); transition: var(--transition);" onclick="exportExcelFile('xlsx'); return false;"><i class="fa-regular fa-file-excel" style="color: #10b981;"></i> Excel Workbook (.xlsx)</a>
+                    <a href="#" style="display: block; padding: 0.75rem 1rem; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; border-bottom: 1px solid var(--border-light); transition: var(--transition);" onclick="exportExcelFile('xls'); return false;"><i class="fa-regular fa-file-excel" style="color: #22c55e;"></i> Excel 97-2003 Workbook (.xls)</a>
+                    <a href="#" style="display: block; padding: 0.75rem 1rem; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; border-bottom: 1px solid var(--border-light); transition: var(--transition);" onclick="exportExcelFile('csv-excel'); return false;"><i class="fa-solid fa-file-csv" style="color: #84cc16;"></i> CSV (Excel-optimized) (.csv)</a>
+                    <a href="#" style="display: block; padding: 0.75rem 1rem; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; transition: var(--transition);" onclick="exportExcelFile('xml'); return false;"><i class="fa-solid fa-code" style="color: #eab308;"></i> XML Spreadsheet 2003 (.xml)</a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Table UI -->
+            <div class="table-container">
+              <table class="admin-table" id="id-data-table">
+                <thead>
+                  <tr>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Class</th>
+                    <th>Division</th>
+                    <th>DOB</th>
+                    <th>Admission No</th>
+                    <th>Contact No</th>
+                    <th>Bus Point</th>
+                    <th>Guardian Name</th>
+                    <th>Address</th>
+                    <th style="text-align: center;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="id-data-tbody">
+                  <!-- Dynamic content injected here -->
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="AKSHAY CREATE.png" alt="Akshay Create footer logo">
+        <span>AKSHAY CREATE</span>
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="showSection('home-section'); return false;">Home</a>
+        <a href="#" onclick="showSection('uniforms-section'); return false;">Uniforms</a>
+        <a href="#" onclick="showSection('id-cards-section'); return false;">ID Cards</a>
+        <a href="#" onclick="showSection('builder-section'); return false;">Builder</a>
+      </div>
+      <p style="font-size: 0.75rem;">&copy; 2026 AKSHAY CREATE. All Rights Reserved. Tailoring Pride, Building Forms.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Chatbot Widget ("May I Help You?" AI Agent) -->
+  <div class="ai-agent-widget">
+    <button class="ai-toggle-btn" onclick="toggleAIChat()">
+      <i class="fa-solid fa-comment-dots" id="chat-toggle-icon"></i>
+    </button>
+    <div class="ai-chat-window" id="chat-window">
+      
+      <!-- Chat Header -->
+      <div class="ai-chat-header">
+        <div class="ai-chat-avatar">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="ai-chat-info">
+          <div class="ai-chat-name">Akshay Support Agent</div>
+          <div class="ai-chat-status">May I Help You?</div>
+        </div>
+        <button class="ai-chat-close" onclick="toggleAIChat()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Chat Body -->
+      <div class="ai-chat-body" id="chat-messages-container">
+        <div class="chat-bubble chat-bubble-agent">
+          Hello! I'm your Akshay Create Assistant. I can help explain our Uniform quality, guide you through the ID Card registration form, or help you use the Akshay Builder form designer!
+        </div>
+        <div class="suggestion-chips">
+          <div class="chip" onclick="askAIChip('Tell me about Akshay Uniforms')">Uniform Features</div>
+          <div class="chip" onclick="askAIChip('How does the ID Card Bulk Entry work?')">ID Card Bulk entry</div>
+          <div class="chip" onclick="askAIChip('What are the Admin export models?')">Export formats</div>
+          <div class="chip" onclick="askAIChip('How do I build a form in User portal?')">How to build a form</div>
+        </div>
+      </div>
+
+      <!-- Chat Input Footer -->
+      <div class="ai-chat-footer">
+        <input type="text" id="chat-user-input" class="chat-input" placeholder="Type your query here..." onkeypress="handleChatKeyPress(event)">
+        <button class="chat-send-btn" onclick="sendAIChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modals Overlay -->
+  <div class="modal-overlay" id="global-modal" onclick="closeGlobalModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h4 class="modal-title" id="modal-title-text">Modal Title</h4>
+        <button style="background: none; border: none; font-size: 1.25rem; color: var(--text-muted); cursor: pointer;" onclick="hideGlobalModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="modal-body-content">
+        <!-- Content will be injected -->
+      </div>
+      <div class="modal-footer" id="modal-footer-buttons">
+        <button class="btn btn-outline" onclick="hideGlobalModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notifications Node -->
+  <div class="toast-container" id="toast-root"></div>
+
+  <!-- App Application Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
